@@ -1,0 +1,19 @@
+#!/bin/sh
+set -eu
+
+# GUI callers on macOS often have no Homebrew or Node on PATH.
+launcher=$0
+while [ -L "$launcher" ]; do
+  directory=$(CDPATH= cd -- "$(dirname -- "$launcher")" && pwd -P)
+  target=$(readlink "$launcher")
+  case "$target" in
+    /*) launcher=$target ;;
+    *) launcher=$directory/$target ;;
+  esac
+done
+directory=$(CDPATH= cd -- "$(dirname -- "$launcher")" && pwd -P)
+runtime='/Applications/DeepSeek Harness.app/Contents/Resources/runtime/primary-runtime/dependencies/node/bin/node'
+if [ -x "$runtime" ]; then
+  exec "$runtime" "$directory/dsh-handoff.js" "$@"
+fi
+exec node "$directory/dsh-handoff.js" "$@"

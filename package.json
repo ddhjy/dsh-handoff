@@ -1,0 +1,29 @@
+{
+  "name": "dsh-handoff",
+  "version": "1.1.0",
+  "description": "点击 dsh-handoff:// 链接，在指定工作目录打开 DeepSeek Harness 新会话并预填草稿。",
+  "type": "module",
+  "main": "./host.js",
+  "exports": {
+    ".": "./host.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml"
+  },
+  "bin": { "dsh-handoff": "./bin/dsh-handoff" },
+  "files": ["host.js", "client.js", "mailbox.js", "bin", "macos", "test", "cordis.patch.yml", "README.md"],
+  "engines": { "dsh": "~0.2.2-rc.5", "node": ">=22" },
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml", "platforms": ["darwin"] },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-api-workspace-controller",
+        "@deepseek-ai/dsh-api-session-controller",
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-workspace",
+        "@deepseek-ai/dsh-client-ui-layout"
+      ]
+    }
+  }
+}
