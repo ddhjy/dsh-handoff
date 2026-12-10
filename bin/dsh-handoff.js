@@ -10,6 +10,7 @@ const usage = `用法
   dsh-handoff [--cwd 目录] < 提示词.txt
 
 默认使用调用方的工作目录。--no-open 可交给已打开的桌面端，不切换应用。
+提示词为空（--prompt ''）时只打开新会话，输入框留空。
 成功后输出工作区和会话 ID 的 JSON，失败时退出码为 1。`
 
 async function readPrompt() {

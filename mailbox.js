@@ -33,7 +33,8 @@ function entry(dir, id, extension) {
 
 export async function validateDraft({ cwd, prompt }) {
   if (typeof cwd !== 'string' || !isAbsolute(cwd)) throw new Error('工作目录必须是绝对路径')
-  if (typeof prompt !== 'string' || !prompt.trim()) throw new Error('提示词不能为空')
+  // A blank prompt is a request to open the session with an empty composer.
+  if (typeof prompt !== 'string') throw new Error('提示词必须是字符串')
   if (Buffer.byteLength(prompt) > promptLimit) throw new Error('提示词超过 256 KiB')
   const directory = await realpath(cwd).catch(error => {
     if (error.code === 'ENOENT') throw new Error('工作目录不存在：' + cwd)

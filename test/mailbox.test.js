@@ -44,8 +44,22 @@ test('a cancelled or expired request never reaches the composer', async t => {
 test('an invalid request produces an error receipt without blocking the next one', async t => {
   const { dir, draft, id, signal } = await fixture(t)
   const earlier = (Date.now() - 1_000) + '-' + randomUUID()
-  await enqueue(dir, earlier, { ...draft, prompt: ' \n' })
+  await enqueue(dir, earlier, { ...draft, prompt: 1 })
   await enqueue(dir, id, draft)
   assert.equal((await take(dir, signal)).id, id)
-  assert.deepEqual(await receipt(dir, earlier), { ok: false, error: '提示词不能为空' })
+  assert.deepEqual(await receipt(dir, earlier), { ok: false, error: '提示词必须是字符串' })
+})
+
+test('a blank prompt is delivered as written, for a session that opens with an empty composer', async t => {
+  const { dir, signal } = await fixture(t)
+  for (const prompt of ['', ' \n']) {
+    const id = newId()
+    await enqueue(dir, id, await validateDraft({ cwd: dir, prompt }))
+    const job = await take(dir, signal)
+    assert.equal(job.id, id)
+    assert.equal(job.prompt, prompt)
+    await finish(dir, id, { ok: true, workspaceId: 'workspace-1', sessionId: 'session-1' })
+    assert.deepEqual(await receipt(dir, id), { ok: true, workspaceId: 'workspace-1', sessionId: 'session-1' })
+  }
+  assert.deepEqual(await readdir(dir), [])
 })

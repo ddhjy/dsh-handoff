@@ -32,10 +32,13 @@ window.__ModuleLoader__.load({
         signal.throwIfAborted()
         await ctx.sessions.using(sessionId, { source: 'workspaceOperation', signal }, reference => {
           signal.throwIfAborted()
-          const result = ctx.conversation.input.requestDraftInitialization(reference.binding, {
-            prompt: job.prompt, whenDraftExists: 'keep',
-          })
-          if (result !== 'applied') throw new Error('输入框未接受草稿（' + result + '）')
+          // A blank prompt only opens the fresh Session: its composer is already empty.
+          if (job.prompt.trim()) {
+            const result = ctx.conversation.input.requestDraftInitialization(reference.binding, {
+              prompt: job.prompt, whenDraftExists: 'keep',
+            })
+            if (result !== 'applied') throw new Error('输入框未接受草稿（' + result + '）')
+          }
           ctx.uiWorkspace.openSession(sessionId)
         })
         return { ok: true, workspaceId, sessionId }
