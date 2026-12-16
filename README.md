@@ -10,11 +10,17 @@
 https://github.com/ddhjy/dsh-handoff
 ```
 
-插件 1.2.0 已在 DeepSeek Harness Desktop 0.2.2-rc.5 上验证。
+插件 1.2.1 支持 DeepSeek Harness Desktop 0.3.0-rc.2 和 0.2.2-rc.5。
 
-## 升级
+## 升级或重新安装
 
-DeepSeek Harness 不会自动更新第三方插件，从 GitHub 地址安装的插件在插件页也没有「更新」：安装时的那个提交记在 profile 的锁文件里，之后一直用它。要换到新版本，在 **插件** 页找到 dsh-handoff，点 **卸载**，再照上面的步骤安装一次。
+如果安装时提示 `dsh-handoff@1.2.0` 与 DSH 不兼容，请重新安装。要直接指定修复版，把下面的地址粘贴到 **包名或地址**。
+
+```text
+https://github.com/ddhjy/dsh-handoff#v1.2.1
+```
+
+如果「已安装插件」里还有旧版，先在插件页卸载旧版，再安装新版。
 
 ## 试一条 DeepLink
 
